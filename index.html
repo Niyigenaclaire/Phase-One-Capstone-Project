@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Explorer - Home</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom styles - Dusty Rose Theme */
+        .hero-gradient {
+            background: linear-gradient(135deg, #E8B4B8 0%, #D4A5A5 100%);
+        }
+        
+        .book-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 2px solid #F5E6E6;
+        }
+        
+        .book-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(200, 155, 155, 0.4);
+            border-color: #D4A5A5;
+        }
+        
+        .spinner {
+            border: 4px solid #F5E6E6;
+            border-top: 4px solid #D4A5A5;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .line-clamp-2 {
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        body {
+            background: linear-gradient(to bottom, #FFF5F7 0%, #FAF5F5 100%);
+        }
+        
+        .favorites-badge {
+            background-color: #D4A5A5;
+            color: white;
+            border-radius: 50%;
+            padding: 3px 8px;
+            font-size: 13px;
+            font-weight: bold;
+            margin-left: 6px;
+            box-shadow: 0 2px 4px rgba(212, 165, 165, 0.3);
+        }
+        
+        nav {
+            border-bottom: 3px solid #F5E6E6;
+        }
+    </style>
+</head>
+<body class="bg-rose-50">
+    <!-- Navbar -->
+    <nav class="bg-white shadow-md">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-2">
+                    <svg class="w-8 h-8" style="color: #D4A5A5;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                    </svg>
+                    <h1 class="text-2xl font-bold" style="color: #D4A5A5;">Book Explorer</h1>
+                </div>
+                <div class="hidden md:flex space-x-6 items-center">
+                    <a href="index.html" style="color: #D4A5A5;" class="font-semibold hover:opacity-80 border-b-2" style="border-color: #D4A5A5;">Home</a>
+                    <a href="favorites.html" class="text-gray-600 hover:opacity-80 flex items-center transition-colors" onmouseover="this.style.color='#D4A5A5'" onmouseout="this.style.color='#6B7280'">
+                        Favorites
+                        <span id="favoritesCount" class="favorites-badge">0</span>
+                    </a>
+                    <a href="about.html" class="text-gray-600 hover:opacity-80 transition-colors" onmouseover="this.style.color='#D4A5A5'" onmouseout="this.style.color='#6B7280'">About</a>
+                </div>
+                <!-- Mobile menu button -->
+                <button id="mobileMenuBtn" class="md:hidden text-gray-600" style="hover:color: #C89B9B;">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+            <!-- Mobile menu -->
+            <div id="mobileMenu" class="hidden md:hidden mt-4 space-y-2">
+                <a href="index.html" style="color: #C89B9B;" class="block font-semibold hover:opacity-80 py-2">Home</a>
+                <a href="favorites.html" class="block text-gray-600 hover:opacity-80 py-2 flex items-center">
+                    Favorites
+                    <span id="favoritesCountMobile" class="favorites-badge">0</span>
+                </a>
+                <a href="about.html" class="block text-gray-600 hover:opacity-80 py-2">About</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-gradient text-white py-16">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-4xl md:text-5xl font-bold mb-4">Discover Your Next Great Read</h2>
+            <p class="text-xl md:text-2xl mb-8">Search thousands of books and build your reading list</p>
+            
+            <!-- Search Bar -->
+            <form id="searchForm" class="max-w-2xl mx-auto">
+                <div class="flex flex-col md:flex-row gap-2">
+                    <input 
+                        type="text" 
+                        id="searchInput" 
+                        placeholder="Search for books by title..." 
+                        class="flex-1 px-6 py-3 rounded-lg text-gray-800 border-2 focus:outline-none focus:ring-2 transition-all"
+                        style="border-color: #F5E6E6; focus:border-color: #D4A5A5; focus:ring-color: #E8B4B8;"
+                        onfocus="this.style.borderColor='#D4A5A5'"
+                        onblur="this.style.borderColor='#F5E6E6'"
+                        aria-label="Search for books"
+                    >
+                    <button 
+                        type="submit" 
+                        class="text-white px-8 py-3 rounded-lg font-semibold transition-all shadow-md"
+                        style="background-color: #D4A5A5;"
+                        onmouseover="this.style.backgroundColor='#C89B9B'; this.style.transform='scale(1.05)'"
+                        onmouseout="this.style.backgroundColor='#D4A5A5'; this.style.transform='scale(1)'"
+                    >
+                        Search
+                    </button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-12">
+        <!-- Loading Spinner -->
+        <div id="loadingSpinner" class="hidden">
+            <div class="spinner"></div>
+            <p class="text-center text-gray-600 mt-4">Loading books...</p>
+        </div>
+
+        <!-- Error Message -->
+        <div id="errorMessage" class="hidden bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded-lg mb-6 text-center">
+            Error message will appear here
+        </div>
+
+        <!-- Books Grid -->
+        <div id="booksContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            <!-- Book cards will be inserted here by JavaScript -->
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8 mt-16">
+        <div class="container mx-auto px-4 text-center">
+            <p class="mb-2">2026 Book Explorer - Phase 1 Capstone Project</p>
+            <p class="text-gray-400">Built with HTML, Tailwind CSS, and JavaScript</p>
+            <p class="text-gray-400 mt-2">Data provided by <a href="https://openlibrary.org" class="hover:opacity-80 font-semibold" style="color: #E8B4B8;" target="_blank">Open Library API</a></p>
+        </div>
+    </footer>
+
+    <!-- Mobile menu toggle script -->
+    <script>
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        });
+    </script>
+
+    <!-- Inline JavaScript (works without server) -->
+    <script src="js/app.js"></script>
+</body>
+</html>

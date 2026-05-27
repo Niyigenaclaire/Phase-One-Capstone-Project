@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Explorer - About</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-pink-50">
+    <!-- Navbar -->
+    <nav class="bg-white shadow-md">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-2">
+                    <svg class="w-8 h-8 text-pink-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                    </svg>
+                    <h1 class="text-2xl font-bold text-gray-800">Book Explorer</h1>
+                </div>
+                <div class="hidden md:flex space-x-6">
+                    <a href="index.html" class="text-gray-600 hover:text-pink-500">Home</a>
+                    <a href="favorites.html" class="text-gray-600 hover:text-pink-500">Favorites</a>
+                    <a href="about.html" class="text-pink-500 font-semibold hover:text-pink-700">About</a>
+                </div>
+                <!-- Mobile menu button -->
+                <button id="mobileMenuBtn" class="md:hidden text-gray-600 hover:text-pink-500">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+            <!-- Mobile menu -->
+            <div id="mobileMenu" class="hidden md:hidden mt-4 space-y-2">
+                <a href="index.html" class="block text-gray-600 hover:text-pink-500 py-2">Home</a>
+                <a href="favorites.html" class="block text-gray-600 hover:text-pink-500 py-2">Favorites</a>
+                <a href="about.html" class="block text-pink-500 font-semibold hover:text-pink-700 py-2">About</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <section class="text-white py-12" style="background: linear-gradient(to right, #E8B4B8, #D4A5A5);">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold mb-2">About Book Explorer</h2>
+            <p class="text-lg">Your gateway to discovering amazing books</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-12">
+        <div class="max-w-4xl mx-auto">
+            <!-- Project Info -->
+            <div class="bg-white rounded-lg shadow-md p-8 mb-8">
+                <h3 class="text-2xl font-bold text-gray-800 mb-4">About This Project</h3>
+                <p class="text-gray-600 mb-4">
+                    Book Explorer is a responsive, interactive web application built as part of the Frontend Phase 1 Capstone Project. 
+                    This project demonstrates modern web development skills including HTML5, CSS3 with Tailwind, and JavaScript ES6+.
+                </p>
+                <p class="text-gray-600 mb-4">
+                    The application allows users to search for books using the Open Library API, view book details, 
+                    and save their favorite books for later reference. All favorites are stored locally in your browser, 
+                    so they persist even after you close the page.
+                </p>
+            </div>
+
+            <!-- Features -->
+            <div class="bg-white rounded-lg shadow-md p-8 mb-8">
+                <h3 class="text-2xl font-bold text-gray-800 mb-4">Features</h3>
+                <ul class="space-y-3">
+                    <li class="flex items-start">
+                        <svg class="w-6 h-6 mr-2 flex-shrink-0" style="color: #D4A5A5;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                        <span class="text-gray-600"><strong>Search Books:</strong> Search thousands of books by title using the Open Library API</span>
+                    </li>
+                    <li class="flex items-start">
+                        <svg class="w-6 h-6 mr-2 flex-shrink-0" style="color: #D4A5A5;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                        <span class="text-gray-600"><strong>Responsive Design:</strong> Works perfectly on mobile, tablet, and desktop devices</span>
+                    </li>
+                    <li class="flex items-start">
+                        <svg class="w-6 h-6 mr-2 flex-shrink-0" style="color: #D4A5A5;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                        <span class="text-gray-600"><strong>Save Favorites:</strong> Add books to your favorites list with one click</span>
+                    </li>
+                    <li class="flex items-start">
+                        <svg class="w-6 h-6 mr-2 flex-shrink-0" style="color: #D4A5A5;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                        <span class="text-gray-600"><strong>Persistent Storage:</strong> Your favorites are saved in your browser and persist across sessions</span>
+                    </li>
+                    <li class="flex items-start">
+                        <svg class="w-6 h-6 mr-2 flex-shrink-0" style="color: #D4A5A5;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                        <span class="text-gray-600"><strong>Modern UI:</strong> Clean, beautiful interface built with Tailwind CSS</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Technologies -->
+            <div class="bg-white rounded-lg shadow-md p-8 mb-8">
+                <h3 class="text-2xl font-bold text-gray-800 mb-4">Technologies Used</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-12 h-12 rounded-lg flex items-center justify-center" style="background-color: #F5E6E6;">
+                            <span class="text-2xl font-bold" style="color: #C89B9B;">H</span>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-gray-800">HTML5</h4>
+                            <p class="text-sm text-gray-600">Semantic markup</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-3">
+                        <div class="w-12 h-12 rounded-lg flex items-center justify-center" style="background-color: #F5E6E6;">
+                            <span class="text-2xl font-bold" style="color: #C89B9B;">T</span>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-gray-800">Tailwind CSS</h4>
+                            <p class="text-sm text-gray-600">Utility-first styling</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-3">
+                        <div class="w-12 h-12 rounded-lg flex items-center justify-center" style="background-color: #F5E6E6;">
+                            <span class="text-2xl font-bold" style="color: #C89B9B;">J</span>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-gray-800">JavaScript ES6+</h4>
+                            <p class="text-sm text-gray-600">Modern JavaScript</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-3">
+                        <div class="w-12 h-12 rounded-lg flex items-center justify-center" style="background-color: #F5E6E6;">
+                            <span class="text-2xl font-bold" style="color: #C89B9B;">A</span>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-gray-800">Open Library API</h4>
+                            <p class="text-sm text-gray-600">Book data source</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Developer Info -->
+            <div class="bg-white rounded-lg shadow-md p-8">
+                <h3 class="text-2xl font-bold text-gray-800 mb-4">Developer</h3>
+                <p class="text-gray-600 mb-4">
+                    This project was created by <strong>Niyigena Marie Claire</strong> as part of the Igire Rwanda Organization's 
+                    Frontend Development Program.
+                </p>
+                <p class="text-gray-600">
+                    <strong>Submission Date:</strong> May 27, 2026
+                </p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8 mt-16">
+        <div class="container mx-auto px-4 text-center">
+            <p class="mb-2">2026 Book Explorer - Phase 1 Capstone Project</p>
+            <p class="text-gray-400">Built with HTML, Tailwind CSS, and JavaScript</p>
+            <p class="text-gray-400 mt-2">Data provided by <a href="https://openlibrary.org" class="hover:opacity-80" style="color: #C89B9B;" target="_blank">Open Library API</a></p>
+        </div>
+    </footer>
+
+    <!-- Mobile menu toggle script -->
+    <script>
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        });
+    </script>
+</body>
+</html>
