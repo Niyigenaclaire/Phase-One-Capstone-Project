@@ -1,9 +1,7 @@
-// Book Explorer - Main Application
-// Combined JavaScript file (works without ES6 modules)
 
-// ============================================
+
 // FAVORITES MODULE
-// ============================================
+
 const STORAGE_KEY = 'bookExplorerFavorites';
 let favoritesCache = null;
 
@@ -90,9 +88,9 @@ function updateFavoritesCount() {
     }
 }
 
-// ============================================
+
 // API MODULE
-// ============================================
+
 const API_BASE_URL = 'https://openlibrary.org';
 const COVERS_BASE_URL = 'https://covers.openlibrary.org/b/id';
 
@@ -148,9 +146,8 @@ function normalizeBook(apiBook) {
     };
 }
 
-// ============================================
 // HOMEPAGE CONTROLLER
-// ============================================
+
 const searchForm = document.getElementById('searchForm');
 const searchInput = document.getElementById('searchInput');
 const booksContainer = document.getElementById('booksContainer');

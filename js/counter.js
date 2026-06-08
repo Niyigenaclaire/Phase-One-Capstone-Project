@@ -1,4 +1,4 @@
-// counter.js
+
 // Updates the favorites badge count in the navbar
 
 function updateFavoritesCount() {

@@ -1,5 +1,39 @@
-// favorites.js
-// Handles adding, removing, and checking favorites
+
+// FAVORITES MODULE
+
+
+const STORAGE_KEY = 'bookExplorerFavorites';
+let favoritesCache = null;
+
+function loadFavorites() {
+    if (favoritesCache !== null) {
+        return favoritesCache;
+    }
+    try {
+        const stored = localStorage.getItem(STORAGE_KEY);
+        favoritesCache = stored ? JSON.parse(stored) : [];
+        return favoritesCache;
+    } catch (error) {
+        console.error('Error loading favorites:', error);
+        favoritesCache = [];
+        return favoritesCache;
+    }
+}
+
+function saveFavorites(favorites) {
+    try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(favorites));
+        favoritesCache = favorites;
+        updateFavoritesCount();
+        return true;
+    } catch (error) {
+        console.error('Error saving favorites:', error);
+        if (error.name === 'QuotaExceededError') {
+            alert('Unable to save favorites. Storage is full.');
+        }
+        return false;
+    }
+}
 
 function addToFavorites(book) {
     const favorites = loadFavorites();
@@ -37,4 +71,19 @@ function getAllFavorites() {
 
 function getFavoritesCount() {
     return loadFavorites().length;
+}
+
+function updateFavoritesCount() {
+    const count = getFavoritesCount();
+    const badge = document.getElementById('favoritesCount');
+    const badgeMobile = document.getElementById('favoritesCountMobile');
+
+    if (badge) {
+        badge.textContent = count;
+        badge.style.display = count > 0 ? 'inline-block' : 'none';
+    }
+    if (badgeMobile) {
+        badgeMobile.textContent = count;
+        badgeMobile.style.display = count > 0 ? 'inline-block' : 'none';
+    }
 }
