@@ -104,7 +104,7 @@ async function searchBooks(query) {
         }
 
         const fields = 'key,title,author_name,cover_i,first_publish_year';
-        const url = `${API_BASE_URL}/search.json?q=${encodeURIComponent(query)}&fields=${fields}&limit=12`;
+        const url = `${API_BASE_URL}/search.json?q=${encodeURIComponent(query)}&fields=${fields}`;
 
         const response = await fetch(url);
 
